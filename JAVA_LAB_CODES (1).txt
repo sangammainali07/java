@@ -1,0 +1,2221 @@
+======================================================================
+JAVA LAB - ALL EXPERIMENT CODES
+======================================================================
+
+======================================================================
+  Experiment 1: Class, Object, Method Overloading, Inheritance, and Method Overriding
+======================================================================
+
+// Parent Class (Inheritance + Overriding example)
+
+class Animal {
+
+    void eat() {
+
+        System.out.println("Animal eats food");
+
+    }
+
+    // Method to be overridden
+
+    void sound() {
+
+        System.out.println("Animal makes sound");
+
+    }
+
+}
+
+// Child Class
+
+class Dog extends Animal {
+
+    // Method Overriding
+
+    @Override
+
+    void sound() {
+
+        System.out.println("Dog barks");
+
+    }
+
+    void bark() {
+
+        System.out.println("Dog has barking behavior");
+
+    }
+
+}
+
+// Class for Method Overloading
+
+class Calculator {
+
+    int add(int a, int b) {
+
+        return a + b;
+
+    }
+
+    int add(int a, int b, int c) {
+
+        return a + b + c;
+
+    }
+
+    double add(double a, double b) {
+
+        return a + b;
+
+    }
+
+}
+
+// Main Class
+
+public class Lab1 {
+
+    public static void main(String[] args) {
+
+        // ----------------------------
+
+        // CLASS, OBJECT, INHERITANCE, OVERRIDING
+
+        // ----------------------------
+
+        Dog d = new Dog();  // object creation
+
+        System.out.println("Inheritance + Overriding Example:");
+
+        d.eat();     // inherited method
+
+        d.sound();   // overridden method
+
+        d.bark();    // child class method
+
+        System.out.println();
+
+        // ----------------------------
+
+        // METHOD OVERLOADING
+
+        // ----------------------------
+
+        Calculator calc = new Calculator();
+
+        System.out.println("Method Overloading Example:");
+
+        System.out.println("Sum of 2 integers: " + calc.add(10, 20));
+
+        System.out.println("Sum of 3 integers: " + calc.add(10, 20, 30));
+
+        System.out.println("Sum of 2 doubles: " + calc.add(5.5, 2.5));
+
+    }
+
+}
+
+*4. Output:*
+
+* *
+
+======================================================================
+  Experiment 2: Student Marks Array with For-Each Loop
+======================================================================
+
+public class Lab2 {
+
+    public static void main(String[] args) {
+
+        // Array to store student marks
+
+        int[] marks = {85, 90, 78, 92, 88};
+
+        int total = 0;
+
+        // Using for-each loop to calculate total
+
+        for (int mark : marks) {
+
+            total = total + mark;
+
+        }
+
+        // Calculating average
+
+        double average = (double) total / marks.length;
+
+        // Display results
+
+        System.out.println("Student Marks:");
+
+        for (int mark : marks) {
+
+            System.out.println(mark);
+
+        }
+
+        System.out.println("Total Marks: " + total);
+
+        System.out.println("Average Marks: " + average);
+
+    }
+
+}
+
+======================================================================
+  Experiment 3: Exception Handling in Java
+======================================================================
+
+import java.util.Scanner;
+
+//user defined exceptions
+
+class InvalidAgeException extends Exception {
+
+    InvalidAgeException(String message) {
+
+        super(message);
+
+    }
+
+}
+
+public class Lab3 {
+
+    //Method using throws keyword
+
+    static void checkAge(int age) throws InvalidAgeException{
+
+        if (age < 18) {
+
+            throw new InvalidAgeException("Age is not valid. must be 18 or above");
+
+        } else {
+
+            System.out.println("Valid age. Access granted");
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter your age: ");
+
+        int age = sc.nextInt();
+
+        try{
+
+            System.out.println("Checking age ....");
+
+            checkAge(age);
+
+        }
+
+        catch (InvalidAgeException e) {
+
+            System.out.println("Exception Caught : "+e.getMessage());            
+
+        }
+
+        finally {
+
+            System.out.println("Finally block executed");
+
+        }
+
+        sc.close();
+
+    }
+
+}
+
+======================================================================
+  Experiment 4: Multithreading in Java
+======================================================================
+
+class MyThread extends Thread {
+
+    public void run() {
+
+        for (int i=1;i<= 5; i++){
+
+            System.out.println("Thread running: "+i);
+
+            try{
+
+                Thread.sleep(500);
+
+            } catch (InterruptedException e){
+
+                System.out.println(e);
+
+            }
+
+        }
+
+    }
+
+}
+
+public class Lab4 {
+
+    public static void main(String[] args){
+
+        MyThread t1= new MyThread();
+
+        MyThread t2 = new MyThread();
+
+        t1.start();
+
+        t2.start();
+
+    }
+
+}
+
+*4.OUTPUT: *
+
+======================================================================
+  Experiment 5: File Handling - Write and Read Data from File
+======================================================================
+
+import java.io.*;
+
+public class Lab5 {
+
+    public static void main(String[] args){
+
+        try{
+
+            //writing to a file
+
+            FileWriter writer = new FileWriter("student.txt");
+
+            writer.write("Name:sangam\n");
+
+            writer.write("Faculty:CSIT\n");
+
+            writer.write("Semester:7\n");
+
+            writer.close();
+
+            System.out.println("Data written to file successfully");
+
+            // Reading from a file
+
+            FileReader reader = new FileReader("student.txt");
+
+            BufferedReader br = new BufferedReader(reader);
+
+            String line;
+
+            System.out.println("\nReading data from file");
+
+            while ((line = br.readLine()) != null){
+
+                System.out.println(line);
+
+            }
+
+            br.close();
+
+        }
+
+        catch (IOException e){
+
+            System.out.println("Error : "+ e.getMessage());
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 6 (Applet): Applet Life Cycle Demonstration
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class Lab1Exp1 extends JFrame {
+
+    private JTextArea area;
+
+    public Lab1Exp1(){
+
+        setTitle("Applet Life Cycle Simulation");
+
+        setSize(400,300);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        area = new JTextArea();
+
+        area.setEditable(false);
+
+        add(new JScrollPane(area), BorderLayout.CENTER);
+
+        // simulate Init
+
+        init();
+
+        //window listeners to simulate lifecycle 
+
+        addWindowListener(new WindowAdapter() {
+
+            public void windowOpened(WindowEvent e) { start(); }
+
+            public void windowClosing(WindowEvent e) { stop(); destroy(); }
+
+            public void windowIconified(WindowEvent e) { stop();}
+
+            public void windowDeiconified(WindowEvent e) { start(); }
+
+        });
+
+    };
+
+    public void init() { area.append("init() called\n"); }
+
+    public void start() { area.append("start() called\n"); }
+
+    public void stop() { area.append("stop() called\n");}
+
+    public void destroy() { area.append("destroy() called\n"); }
+
+    public static void main(String[] args) {
+
+        Lab1Exp1 app = new Lab1Exp1();
+
+        app.setVisible(true);
+
+    }
+
+}
+
+======================================================================
+  Experiment 7 (GUI): Interactive User Greeting System Using GridLayout
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class GreetingApp extends JFrame implements ActionListener {
+
+    JTextField nameField;
+
+    JButton greetButton;
+
+    JLabel resultLabel;
+
+    public GreetingApp() {
+
+        setTitle("Interactive Greeting System");
+
+        setSize(400, 250);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Better layout (more control than GridLayout)
+
+        setLayout(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+
+        gbc.insets = new Insets(10, 10, 10, 10);
+
+        // Label
+
+        JLabel label = new JLabel("Enter Your Name:");
+
+        label.setFont(new Font("Arial", Font.BOLD, 14));
+
+        gbc.gridx = 0;
+
+        gbc.gridy = 0;
+
+        add(label, gbc);
+
+        // Text Field
+
+        nameField = new JTextField(15);
+
+        gbc.gridx = 1;
+
+        gbc.gridy = 0;
+
+        add(nameField, gbc);
+
+        // Button
+
+        greetButton = new JButton("Greet Me");
+
+        greetButton.setBackground(new Color(70, 130, 180));
+
+        greetButton.setForeground(Color.WHITE);
+
+        greetButton.addActionListener(this);
+
+        gbc.gridx = 0;
+
+        gbc.gridy = 1;
+
+        gbc.gridwidth = 2;
+
+        add(greetButton, gbc);
+
+        // Result Label
+
+        resultLabel = new JLabel(" ");
+
+        resultLabel.setFont(new Font("Arial", Font.BOLD, 16));
+
+        resultLabel.setForeground(new Color(0, 128, 0));
+
+        gbc.gridx = 0;
+
+        gbc.gridy = 2;
+
+        gbc.gridwidth = 2;
+
+        add(resultLabel, gbc);
+
+        setLocationRelativeTo(null); // center screen
+
+        setVisible(true);
+
+    }
+
+    @Override
+
+    public void actionPerformed(ActionEvent e) {
+
+        String name = nameField.getText();
+
+        if (name.isEmpty()) {
+
+            resultLabel.setText("Please enter your name!");
+
+        } else {
+
+            resultLabel.setText("Hello, " + name + " 👋");
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+
+        new GreetingApp();
+
+    }
+
+}
+
+======================================================================
+  Experiment 8 (GUI): GUI with BorderLayout, FlowLayout and GridLayout
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+public class LayoutDemo{
+
+    public static void main(String[] args){
+
+        JFrame frame = new JFrame("Layout Demonstration");
+
+        frame.setSize(500,400);
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // set border layout
+
+        frame.setLayout(new BorderLayout());
+
+        // north flow layout panel
+
+        JPanel topPanel = new JPanel();
+
+        topPanel.setLayout(new FlowLayout());
+
+        topPanel.add(new JButton("Button 1"));
+
+        topPanel.add(new JButton("Botton 2"));
+
+        topPanel.add(new JButton("Botton 3"));
+
+        // center - gridLayout panel
+
+        JPanel centerPanel = new JPanel();
+
+        centerPanel.setLayout(new GridLayout(2,2,10,10) );
+
+        centerPanel.add(new JButton("A"));
+
+        centerPanel.add(new JButton("B"));
+
+        centerPanel.add(new JButton("C"));
+
+        centerPanel.add(new JButton("D"));
+
+        //add panels to frame using BorderLayout
+
+        frame.add(topPanel,BorderLayout.NORTH);
+
+        frame.add(centerPanel,BorderLayout.CENTER);
+
+        // south - simple button
+
+        frame.add(new JButton("Exit"),BorderLayout.SOUTH);
+
+        frame.setVisible(true);
+
+    }
+
+}
+
+======================================================================
+  Experiment 9 (GUI): Swing - Sum and Difference on Mouse Events
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class MouseEventDemo extends JFrame implements MouseListener {
+
+    JTextField t1, t2;
+
+    JLabel result;
+
+    public MouseEventDemo() {
+
+        setTitle("Mouse Event Demo");
+
+        setSize(300, 200);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Set vertical layout (3 rows, 1 column)
+
+        setLayout(new GridLayout(3, 1, 10, 10));
+
+        t1 = new JTextField();
+
+        t2 = new JTextField();
+
+        result = new JLabel("Result", JLabel.CENTER);
+
+        add(t1);
+
+        add(t2);
+
+        add(result);
+
+        addMouseListener(this);
+
+        setVisible(true);
+
+    }
+
+    // Mouse Pressed → Sum
+
+    public void mousePressed(MouseEvent e) {
+
+        try {
+
+            int a = Integer.parseInt(t1.getText());
+
+            int b = Integer.parseInt(t2.getText());
+
+            result.setText("Sum = " + (a + b));
+
+        } catch (Exception ex) {
+
+            result.setText("Invalid Input");
+
+        }
+
+    }
+
+    // Mouse Released → Difference
+
+    public void mouseReleased(MouseEvent e) {
+
+        try {
+
+            int a = Integer.parseInt(t1.getText());
+
+            int b = Integer.parseInt(t2.getText());
+
+            result.setText("Diff = " + (a - b));
+
+        } catch (Exception ex) {
+
+            result.setText("Invalid Input");
+
+        }
+
+    }
+
+    public void mouseClicked(MouseEvent e) {}
+
+    public void mouseEntered(MouseEvent e) {}
+
+    public void mouseExited(MouseEvent e) {}
+
+    public static void main(String[] args) {
+
+        new MouseEventDemo();
+
+    }
+
+}
+
+======================================================================
+  Experiment 10 (GUI): Key Event Detection in Text Field
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class KeyEventDemo extends JFrame implements KeyListener {
+
+    JTextField textField;
+
+    JLabel result;
+
+    public KeyEventDemo() {
+
+        setTitle("Key Event Demo");
+
+        setSize(400, 200);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        setLayout(new BorderLayout(10, 10));
+
+        JLabel heading = new JLabel("Type Something Below", JLabel.CENTER);
+
+        heading.setFont(new Font("Arial", Font.BOLD, 16));
+
+        textField = new JTextField();
+
+        textField.setFont(new Font("Arial", Font.PLAIN, 16));
+
+        textField.setHorizontalAlignment(JTextField.CENTER);
+
+        result = new JLabel("Event will appear here", JLabel.CENTER);
+
+        result.setFont(new Font("Arial", Font.BOLD, 14));
+
+        result.setForeground(Color.BLUE);
+
+        add(heading, BorderLayout.NORTH);
+
+        add(textField, BorderLayout.CENTER);
+
+        add(result, BorderLayout.SOUTH);
+
+        textField.addKeyListener(this);
+
+        setVisible(true);
+
+    }
+
+    // Key Pressed
+
+    public void keyPressed(KeyEvent e) {
+
+        result.setText("Key Pressed: " + e.getKeyChar());
+
+    }
+
+    // Key Released
+
+    public void keyReleased(KeyEvent e) {
+
+        result.setText("Key Released: " + e.getKeyChar());
+
+    }
+
+    // Key Typed
+
+    public void keyTyped(KeyEvent e) {
+
+        result.setText("Key Typed: " + e.getKeyChar());
+
+    }
+
+    public static void main(String[] args) {
+
+        new KeyEventDemo();
+
+    }
+
+}
+
+======================================================================
+  Experiment 11 (GUI): Change Background Color on Focus Events
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class FocusDemo extends JFrame implements FocusListener {
+
+    JTextField nameField, emailField, phoneField;
+
+    public FocusDemo() {
+
+        setTitle("User Form");
+
+        setSize(400, 300);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Main panel with padding
+
+        JPanel panel = new JPanel(new GridLayout(6, 1, 10, 10));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+
+        // Title
+
+        JLabel title = new JLabel("User Information Form", JLabel.CENTER);
+
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        title.setForeground(new Color(0, 102, 204));
+
+        // Text Fields
+
+        nameField = new JTextField();
+
+        emailField = new JTextField();
+
+        phoneField = new JTextField();
+
+        // Set font
+
+        nameField.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        emailField.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        phoneField.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        // Add focus listeners
+
+        nameField.addFocusListener(this);
+
+        emailField.addFocusListener(this);
+
+        phoneField.addFocusListener(this);
+
+        // Add components
+
+        panel.add(title);
+
+        panel.add(nameField);
+
+        panel.add(emailField);
+
+        panel.add(phoneField);
+
+        add(panel);
+
+        setVisible(true);
+
+    }
+
+    // When focus gained
+
+    public void focusGained(FocusEvent e) {
+
+        JTextField field = (JTextField) e.getSource();
+
+        field.setBackground(new Color(200, 230, 255)); // light blue
+
+    }
+
+    // When focus lost
+
+    public void focusLost(FocusEvent e) {
+
+        JTextField field = (JTextField) e.getSource();
+
+        field.setBackground(Color.WHITE);
+
+    }
+
+    public static void main(String[] args) {
+
+        new FocusDemo();
+
+    }
+
+}
+
+*4.OUTPUT:*
+
+======================================================================
+  Experiment 12 (GUI): Menu-Driven Swing Application
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class MenuDemo extends JFrame implements ActionListener {
+
+    JLabel status;
+
+    public MenuDemo() {
+
+        setTitle("Menu Driven Application");
+
+        setSize(500, 300);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Layout
+
+        setLayout(new BorderLayout());
+
+        // Title label
+
+        JLabel title = new JLabel("Menu Demonstration", JLabel.CENTER);
+
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        title.setForeground(new Color(0, 102, 204));
+
+        // Status label
+
+        status = new JLabel("Select an option from File menu", JLabel.CENTER);
+
+        status.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        add(title, BorderLayout.NORTH);
+
+        add(status, BorderLayout.CENTER);
+
+        // Menu Bar
+
+        JMenuBar menuBar = new JMenuBar();
+
+        // File Menu
+
+        JMenu fileMenu = new JMenu("File");
+
+        // Menu Items
+
+        JMenuItem newItem = new JMenuItem("New");
+
+        JMenuItem openItem = new JMenuItem("Open");
+
+        JMenuItem exitItem = new JMenuItem("Exit");
+
+        // Set Action Commands
+
+        newItem.setActionCommand("NEW");
+
+        openItem.setActionCommand("OPEN");
+
+        exitItem.setActionCommand("EXIT");
+
+        // Add Action Listener
+
+        newItem.addActionListener(this);
+
+        openItem.addActionListener(this);
+
+        exitItem.addActionListener(this);
+
+        // Add items to menu
+
+        fileMenu.add(newItem);
+
+        fileMenu.add(openItem);
+
+        fileMenu.addSeparator(); // line separator
+
+        fileMenu.add(exitItem);
+
+        // Add menu to menu bar
+
+        menuBar.add(fileMenu);
+
+        // Set menu bar
+
+        setJMenuBar(menuBar);
+
+        setVisible(true);
+
+    }
+
+    // Handle menu actions
+
+    public void actionPerformed(ActionEvent e) {
+
+        String command = e.getActionCommand();
+
+        if (command.equals("NEW")) {
+
+            status.setText("New File Created");
+
+        } else if (command.equals("OPEN")) {
+
+            status.setText("File Opened");
+
+        } else if (command.equals("EXIT")) {
+
+            System.exit(0);
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+
+        new MenuDemo();
+
+    }
+
+}
+
+======================================================================
+  Experiment 13 (GUI): Hobby and Gender Selection Using Checkboxes and Radio Buttons
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+public class SelectionForm extends JFrame implements ActionListener {
+
+    JCheckBox reading, music, sports;
+
+    JRadioButton male, female;
+
+    JLabel result;
+
+    public SelectionForm() {
+
+        setTitle("Hobby and Gender Selection");
+
+        setSize(400, 300);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Main panel with padding
+
+        JPanel panel = new JPanel();
+
+        panel.setLayout(new GridLayout(6, 1, 10, 10));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+
+        // Title
+
+        JLabel title = new JLabel("User Preferences", JLabel.CENTER);
+
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        title.setForeground(new Color(0, 102, 204));
+
+        // Checkboxes (Hobbies)
+
+        reading = new JCheckBox("Reading");
+
+        music = new JCheckBox("Music");
+
+        sports = new JCheckBox("Sports");
+
+        // Radio Buttons (Gender)
+
+        male = new JRadioButton("Male");
+
+        female = new JRadioButton("Female");
+
+        ButtonGroup bg = new ButtonGroup();
+
+        bg.add(male);
+
+        bg.add(female);
+
+        // Result label
+
+        result = new JLabel("Select options", JLabel.CENTER);
+
+        result.setFont(new Font("Arial", Font.PLAIN, 14));
+
+        // Add action listeners
+
+        reading.addActionListener(this);
+
+        music.addActionListener(this);
+
+        sports.addActionListener(this);
+
+        male.addActionListener(this);
+
+        female.addActionListener(this);
+
+        // Add components
+
+        panel.add(title);
+
+        panel.add(reading);
+
+        panel.add(music);
+
+        panel.add(sports);
+
+        panel.add(male);
+
+        panel.add(female);
+
+        add(panel, BorderLayout.CENTER);
+
+        add(result, BorderLayout.SOUTH);
+
+        setVisible(true);
+
+    }
+
+    public void actionPerformed(ActionEvent e) {
+
+        String hobbies = "";
+
+        if (reading.isSelected()) hobbies += "Reading ";
+
+        if (music.isSelected()) hobbies += "Music ";
+
+        if (sports.isSelected()) hobbies += "Sports ";
+
+        String gender = "";
+
+        if (male.isSelected()) gender = "Male";
+
+        if (female.isSelected()) gender = "Female";
+
+        result.setText("Hobbies: " + hobbies + " | Gender: " + gender);
+
+    }
+
+    public static void main(String[] args) {
+
+        new SelectionForm();
+
+    }
+
+}
+
+*4.Output:*
+
+======================================================================
+  Experiment 14 (GUI): Swing Dialogs and Color Choosers
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+import java.io.File;
+
+public class DialogDemo extends JFrame implements ActionListener {
+
+    JButton msgBtn, fileBtn, colorBtn;
+
+    JPanel panel;
+
+    public DialogDemo() {
+
+        setTitle("Dialogs and Choosers Demo");
+
+        setSize(400, 250);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Main panel
+
+        panel = new JPanel();
+
+        panel.setLayout(new GridLayout(4, 1, 10, 10));
+
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+
+        // Title
+
+        JLabel title = new JLabel("Choose an Option", JLabel.CENTER);
+
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        title.setForeground(new Color(0, 102, 204));
+
+        // Buttons
+
+        msgBtn = new JButton("Open Message Dialog");
+
+        fileBtn = new JButton("Open File Chooser");
+
+        colorBtn = new JButton("Change Background Color");
+
+        // Add action listeners
+
+        msgBtn.addActionListener(this);
+
+        fileBtn.addActionListener(this);
+
+        colorBtn.addActionListener(this);
+
+        // Add components
+
+        panel.add(title);
+
+        panel.add(msgBtn);
+
+        panel.add(fileBtn);
+
+        panel.add(colorBtn);
+
+        add(panel);
+
+        setVisible(true);
+
+    }
+
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == msgBtn) {
+
+            JOptionPane.showMessageDialog(this, "Hello! This is a message dialog.");
+
+        }
+
+        else if (e.getSource() == fileBtn) {
+
+            JFileChooser fileChooser = new JFileChooser();
+
+            int result = fileChooser.showOpenDialog(this);
+
+            if (result == JFileChooser.APPROVE_OPTION) {
+
+                File file = fileChooser.getSelectedFile();
+
+                JOptionPane.showMessageDialog(this, "Selected File: " + file.getName());
+
+            }
+
+        }
+
+        else if (e.getSource() == colorBtn) {
+
+            Color color = JColorChooser.showDialog(this, "Choose Background Color", panel.getBackground());
+
+            if (color != null) {
+
+                panel.setBackground(color);
+
+            }
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+
+        new DialogDemo();
+
+    }
+
+}
+
+======================================================================
+  Experiment 15 (GUI): Dynamic Font Control Using Slider and Combo Box
+======================================================================
+
+import javax.swing.*;
+
+import java.awt.*;
+
+import java.awt.event.*;
+
+import javax.swing.event.*;
+
+public class FontControlDemo extends JFrame {
+
+    JSlider sizeSlider;
+
+    JComboBox<String> fontBox;
+
+    JLabel text;
+
+    public FontControlDemo() {
+
+        setTitle("Font Controller");
+
+        setSize(450, 300);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        setLayout(new BorderLayout(10, 10));
+
+        // Top Panel (Title)
+
+        JLabel title = new JLabel("Dynamic Font Controller", JLabel.CENTER);
+
+        title.setFont(new Font("Arial", Font.BOLD, 18));
+
+        title.setForeground(new Color(0, 102, 204));
+
+        // Center Text
+
+        text = new JLabel("Sample Text", JLabel.CENTER);
+
+        text.setFont(new Font("Serif", Font.PLAIN, 20));
+
+        // Bottom Panel (Controls)
+
+        JPanel controlPanel = new JPanel();
+
+        controlPanel.setLayout(new GridLayout(2, 1, 10, 10));
+
+        controlPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+
+        // Slider for size
+
+        sizeSlider = new JSlider(10, 50, 20);
+
+        sizeSlider.setMajorTickSpacing(10);
+
+        sizeSlider.setPaintTicks(true);
+
+        sizeSlider.setPaintLabels(true);
+
+        // ComboBox for font style
+
+        String[] fonts = {"Serif", "SansSerif", "Monospaced"};
+
+        fontBox = new JComboBox<>(fonts);
+
+        controlPanel.add(sizeSlider);
+
+        controlPanel.add(fontBox);
+
+        add(title, BorderLayout.NORTH);
+
+        add(text, BorderLayout.CENTER);
+
+        add(controlPanel, BorderLayout.SOUTH);
+
+        // Event handling
+
+        sizeSlider.addChangeListener(new ChangeListener() {
+
+            public void stateChanged(ChangeEvent e) {
+
+                updateFont();
+
+            }
+
+        });
+
+        fontBox.addActionListener(new ActionListener() {
+
+            public void actionPerformed(ActionEvent e) {
+
+                updateFont();
+
+            }
+
+        });
+
+        setVisible(true);
+
+    }
+
+    // Method to update font dynamically
+
+    public void updateFont() {
+
+        int size = sizeSlider.getValue();
+
+        String fontName = (String) fontBox.getSelectedItem();
+
+        text.setFont(new Font(fontName, Font.PLAIN, size));
+
+    }
+
+    public static void main(String[] args) {
+
+        new FontControlDemo();
+
+    }
+
+}
+
+======================================================================
+  Experiment 16 (GUI): JTable and JTree Using Internal Frames
+======================================================================
+
+import javax.swing.*;
+
+import javax.swing.tree.DefaultMutableTreeNode;
+
+// import java.awt.*;
+
+public class InternalFrameDemo extends JFrame {
+
+    public InternalFrameDemo() {
+
+        setTitle("Student Management System");
+
+        setSize(700, 400);
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Desktop Pane
+
+        JDesktopPane desktop = new JDesktopPane();
+
+        // ===== JTable (Student Records) =====
+
+        String[] columns = {"ID", "Name", "Course"};
+
+        String[][] data = {
+
+                {"1", "Sangam", "CS"},
+
+                {"2", "Ram", "IT"},
+
+                {"3", "Sita", "SE"}
+
+        };
+
+        JTable table = new JTable(data, columns);
+
+        JScrollPane tableScroll = new JScrollPane(table);
+
+        JInternalFrame tableFrame = new JInternalFrame("Student Records", true, true, true, true);
+
+        tableFrame.add(tableScroll);
+
+        tableFrame.setSize(300, 200);
+
+        tableFrame.setVisible(true);
+
+        // ===== JTree (Department Hierarchy) =====
+
+        DefaultMutableTreeNode root = new DefaultMutableTreeNode("College");
+
+        DefaultMutableTreeNode cs = new DefaultMutableTreeNode("Computer Science");
+
+        cs.add(new DefaultMutableTreeNode("AI"));
+
+        cs.add(new DefaultMutableTreeNode("Data Science"));
+
+        DefaultMutableTreeNode it = new DefaultMutableTreeNode("Information Technology");
+
+        it.add(new DefaultMutableTreeNode("Networking"));
+
+        it.add(new DefaultMutableTreeNode("Security"));
+
+        root.add(cs);
+
+        root.add(it);
+
+        JTree tree = new JTree(root);
+
+        JScrollPane treeScroll = new JScrollPane(tree);
+
+        JInternalFrame treeFrame = new JInternalFrame("Department Hierarchy", true, true, true, true);
+
+        treeFrame.add(treeScroll);
+
+        treeFrame.setSize(300, 200);
+
+        treeFrame.setLocation(320, 0);
+
+        treeFrame.setVisible(true);
+
+        // Add internal frames to desktop
+
+        desktop.add(tableFrame);
+
+        desktop.add(treeFrame);
+
+        add(desktop);
+
+        setVisible(true);
+
+    }
+
+    public static void main(String[] args) {
+
+        new InternalFrameDemo();
+
+    }
+
+}
+
+*4.OUTPUT:*
+
+======================================================================
+  Experiment 17 (JDBC): Establish JDBC Connection with MySQL
+======================================================================
+
+*CODE:*
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.SQLException;
+
+public class App {
+
+    public static void main(String[] args) {
+
+        // Database URL
+
+        String url = "jdbc:mysql://localhost:3306/testdb";
+
+        // MySQL username
+
+        String user = "root";
+
+        // MySQL password (put your own password here)
+
+        String password = "admin";
+
+        try {
+
+            // Load MySQL JDBC Driver
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            // Success message
+
+            if (conn != null) {
+
+                System.out.println("Connection successful!");
+
+            }
+
+            // Close connection
+
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("MySQL JDBC Driver not found!");
+
+            e.printStackTrace();
+
+        } catch (SQLException e) {
+
+            System.out.println("Connection failed!");
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 18 (JDBC): Insert Record Using JDBC Statement
+======================================================================
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.Statement;
+
+import java.sql.SQLException;
+
+public class InsertStudentRecord {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/testdb";
+
+        String user = "root";
+
+        String password = "admin";
+
+        try {
+
+            // Load JDBC Driver
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            // Create Statement object
+
+            Statement stmt = conn.createStatement();
+
+            // SQL INSERT query
+
+            String query = "INSERT INTO student (id, name, age) VALUES (1, 'Ram', 20)";
+
+            // Execute query
+
+            int result = stmt.executeUpdate(query);
+
+            if (result > 0) {
+
+                System.out.println("Record inserted successfully!");
+
+            }
+
+            // Close connection
+
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("JDBC Driver not found!");
+
+            e.printStackTrace();
+
+        } catch (SQLException e) {
+
+            System.out.println("Error in database operation!");
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 19 (JDBC): Insert Record Using PreparedStatement
+======================================================================
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.PreparedStatement;
+
+import java.sql.SQLException;
+
+public class InsertUsingPreparedStatement {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/testdb";
+
+        String user = "root";
+
+        String password = "admin";
+
+        try {
+
+            // Load MySQL JDBC Driver
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            // SQL query with placeholders
+
+            String query = "INSERT INTO student (id, name, age) VALUES (?, ?, ?)";
+
+            // Create PreparedStatement
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            // Set values
+
+            pstmt.setInt(1, 2);
+
+            pstmt.setString(2, "Sita");
+
+            pstmt.setInt(3, 21);
+
+            // Execute query
+
+            int result = pstmt.executeUpdate();
+
+            if (result > 0) {
+
+                System.out.println("Record inserted successfully using PreparedStatement!");
+
+            }
+
+            // Close connection
+
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("JDBC Driver not found!");
+
+            e.printStackTrace();
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error!");
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 20 (JDBC): Display All Records from Student Table
+======================================================================
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.ResultSet;
+
+import java.sql.SQLException;
+
+import java.sql.Statement;
+
+public class DisplayAllRecords {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/testdb";
+
+        String user = "root";
+
+        String password = "admin";
+
+        try {
+
+            // Load JDBC Driver
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            // Create Statement
+
+            Statement stmt = conn.createStatement();
+
+            // SQL query
+
+            String query = "SELECT * FROM student";
+
+            // Execute query
+
+            ResultSet rs = stmt.executeQuery(query);
+
+            // Display records
+
+            System.out.println("Student Records:");
+
+            System.out.println("-----------------------------");
+
+            while (rs.next()) {
+
+                int id = rs.getInt("id");
+
+                String name = rs.getString("name");
+
+                int age = rs.getInt("age");
+
+                System.out.println("ID: " + id + ", Name: " + name + ", Age: " + age);
+
+            }
+
+            // Close connection
+
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("JDBC Driver not found!");
+
+            e.printStackTrace();
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error!");
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 21 (JDBC): Navigate Records Using Scrollable ResultSet
+======================================================================
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.ResultSet;
+
+import java.sql.SQLException;
+
+import java.sql.Statement;
+
+public class ScrollableResultSetDemo {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/testdb";
+
+        String user = "root";
+
+        String password = "admin";
+
+        try {
+
+            // Load JDBC Driver
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+
+            Connection conn = DriverManager.getConnection(url, user, password);
+
+            // Create Scrollable Statement
+
+            Statement stmt = conn.createStatement(
+
+                    ResultSet.TYPE_SCROLL_INSENSITIVE,
+
+                    ResultSet.CONCUR_READ_ONLY
+
+            );
+
+            // Execute query
+
+            ResultSet rs = stmt.executeQuery("SELECT * FROM student");
+
+            // Move to FIRST record
+
+            System.out.println("First Record:");
+
+            rs.first();
+
+            System.out.println(rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age"));
+
+            // Move to LAST record
+
+            System.out.println("\nLast Record:");
+
+            rs.last();
+
+            System.out.println(rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age"));
+
+            // Move to PREVIOUS record
+
+            System.out.println("\nPrevious Record:");
+
+            if (rs.previous()) {
+
+                System.out.println(rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age"));
+
+            }
+
+            // Move forward (NEXT records)
+
+            System.out.println("\nAll Records (Forward Traversal):");
+
+            rs.beforeFirst(); // move cursor before first row
+
+            while (rs.next()) {
+
+                System.out.println(rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age"));
+
+            }
+
+            // Close connection
+
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("JDBC Driver not found!");
+
+            e.printStackTrace();
+
+        } catch (SQLException e) {
+
+            System.out.println("Database error!");
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 22 (Network): TCP Socket Communication - ServerSocket and Socket
+======================================================================
+
+*Server Code:*
+
+import java.io.*;
+
+import java.net.*;
+
+public class TCPServer {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Create server socket on port 5000
+
+            ServerSocket serverSocket = new ServerSocket(5000);
+
+            System.out.println("Server is waiting for client...");
+
+            // Accept client connection
+
+            Socket socket = serverSocket.accept();
+
+            System.out.println("Client connected!");
+
+            // Input stream (receive message from client)
+
+            BufferedReader in = new BufferedReader(
+
+                    new InputStreamReader(socket.getInputStream())
+
+            );
+
+            // Output stream (send reply to client)
+
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+
+            // Read message from client
+
+            String message = in.readLine();
+
+            System.out.println("Client says: " + message);
+
+            // Send response to client
+
+            out.println("Message received successfully!");
+
+            // Close connections
+
+            socket.close();
+
+            serverSocket.close();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+*Client Code:*
+import java.io.*;
+
+import java.net.*;
+
+public class TCPClient {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Connect to server (localhost, port 5000)
+
+            Socket socket = new Socket("localhost", 5000);
+
+            // Output stream (send message to server)
+
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+
+            // Input stream (receive response from server)
+
+            BufferedReader in = new BufferedReader(
+
+                    new InputStreamReader(socket.getInputStream())
+
+            );
+
+            // Send message to server
+
+            out.println("Hello Server!");
+
+            // Receive response from server
+
+            String response = in.readLine();
+
+            System.out.println("Server says: " + response);
+
+            // Close connection
+
+            socket.close();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 23 (Network): UDP Communication - DatagramSocket and DatagramPacket
+======================================================================
+
+*SERVER CODE:*
+
+import java.net.DatagramPacket;
+
+import java.net.DatagramSocket;
+
+public class UDPServer {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Create DatagramSocket on port 5000
+
+            DatagramSocket serverSocket = new DatagramSocket(5000);
+
+            byte[] receiveData = new byte[1024];
+
+            System.out.println("Server is waiting for message...");
+
+            // Create packet to receive data
+
+            DatagramPacket receivePacket = new DatagramPacket(receiveData, receiveData.length);
+
+            // Receive packet
+
+            serverSocket.receive(receivePacket);
+
+            // Convert data to string
+
+            String message = new String(receivePacket.getData(), 0, receivePacket.getLength());
+
+            System.out.println("Client says: " + message);
+
+            // Close socket
+
+            serverSocket.close();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+*CLIENT CODE:*
+
+import java.net.DatagramPacket;
+
+import java.net.DatagramSocket;
+
+import java.net.InetAddress;
+
+public class UDPClient {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Create DatagramSocket
+
+            DatagramSocket clientSocket = new DatagramSocket();
+
+            String message = "Hello Server via UDP!";
+
+            byte[] sendData = message.getBytes();
+
+            // Get server address
+
+            InetAddress IPAddress = InetAddress.getByName("localhost");
+
+            // Create packet (message, length, IP, port)
+
+            DatagramPacket sendPacket = new DatagramPacket(
+
+                    sendData,
+
+                    sendData.length,
+
+                    IPAddress,
+
+                    5000
+
+            );
+
+            // Send packet
+
+            clientSocket.send(sendPacket);
+
+            System.out.println("Message sent to server.");
+
+            // Close socket
+
+            clientSocket.close();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
+======================================================================
+  Experiment 24 (Network): Send Email Using JavaMail API via SMTP
+======================================================================
+
+package com.example;
+
+import jakarta.mail.*;
+
+import jakarta.mail.internet.*;
+
+import java.util.Properties;
+
+public class SendEmail {
+
+    public static void main(String[] args) {
+
+        // Sender email credentials
+
+        final String senderEmail = "sangammainali77@gmail.com";
+
+        final String password = "<YOUR_APP_PASSWORD>"; // NOT normal password
+
+        // Receiver email
+
+        String receiverEmail = "sangammainali65@gmail.com";
+
+        // SMTP server configuration (Gmail example)
+
+        Properties props = new Properties();
+
+        props.put("mail.smtp.auth", "true");
+
+        props.put("mail.smtp.starttls.enable", "true");
+
+        props.put("mail.smtp.host", "smtp.gmail.com");
+
+        props.put("mail.smtp.port", "587");
+
+        // Create session
+
+        Session session = Session.getInstance(props, new Authenticator() {
+
+            protected PasswordAuthentication getPasswordAuthentication() {
+
+                return new PasswordAuthentication(senderEmail, password);
+
+            }
+
+        });
+
+        try {
+
+            // Create message
+
+            Message message = new MimeMessage(session);
+
+            message.setFrom(new InternetAddress(senderEmail));
+
+            message.setRecipients(
+
+                    Message.RecipientType.TO,
+
+                    InternetAddress.parse(receiverEmail)
+
+            );
+
+            message.setSubject("Test Email from Java Maven Project");
+
+            message.setText("Hello! This email is sent using Java SMTP (Jakarta Mail).");
+
+            // Send email
+
+            Transport.send(message);
+
+            System.out.println("Email sent successfully ✔");
+
+        } catch (MessagingException e) {
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+
